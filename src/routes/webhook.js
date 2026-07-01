@@ -25,17 +25,17 @@ const chatHistory = new ChatHistory(config.maxHistory);
 const messageBuffer = new MessageBuffer(config.debounceMs, processBuffer);
 
 // ============================================================
-// GET /webhook — Verificación de Meta
+// GET /webhook — Verificación del webhook
 // ============================================================
 router.get('/', (req, res) => {
-    const verifyToken = process.env.META_VERIFY_TOKEN || `${config.name.toLowerCase()}_token`;
+    const verifyToken = process.env.VERIFY_TOKEN || `${config.name.toLowerCase()}_token`;
     const mode = req.query['hub.mode'];
     const token = req.query['hub.verify_token'];
     const challenge = req.query['hub.challenge'];
 
     if (mode && token) {
         if (mode === 'subscribe' && token === verifyToken) {
-            logger.info('✅ Webhook verificado exitosamente con Meta');
+            logger.info('✅ Webhook verificado exitosamente');
             return res.status(200).send(challenge);
         } else {
             logger.warn('Token de verificación inválido');
@@ -46,7 +46,7 @@ router.get('/', (req, res) => {
 });
 
 // ============================================================
-// POST /webhook — Recepción híbrida Meta / Kapso
+// POST /webhook — Recepción de mensajes (Kapso)
 // ============================================================
 router.post('/', validateWebhookPayload, async (req, res) => {
     res.sendStatus(200);
@@ -59,7 +59,7 @@ router.post('/', validateWebhookPayload, async (req, res) => {
         let senderName = "Cliente";
         let phoneNumberId = "";
 
-        // ── Parseo Meta ──
+        // ── Parseo formato WhatsApp estándar (payload de entry/changes) ──
         const value = body.entry?.[0]?.changes?.[0]?.value;
         if (value) {
             if (value.messages) incomingMessages = value.messages;

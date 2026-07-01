@@ -47,7 +47,7 @@ export default {
     // ── Números de Notificación ──
     notifications: {
         forwarding: process.env.FORWARDING_NUMBER || null, // Número para reenviar confirmaciones
-        payments: process.env.BOLD_NOTIFY_NUMBER || null,  // Número para recibir avisos de pago
+        payments: process.env.PAYMENT_NOTIFY_NUMBER || null,  // Número para recibir avisos de pago
     },
 
     // ── Detección de confirmación para reenvío ──

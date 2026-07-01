@@ -21,8 +21,8 @@ El bot soporta de forma nativa horarios comerciales, detección de días festivo
 - **Validación de Días Festivos:** Ignora el horario habitual en días feriados configurados para marcar el negocio como cerrado.
 - **Clasificación de Leads Invisible:** El bot califica de manera oculta e invisible a los clientes en cada mensaje (`interesado`, `pensando`, `compra`) para que puedas analizar tus oportunidades comerciales.
 - **Notificaciones al Administrador:** Envía resúmenes de pedidos completados directamente al WhatsApp del administrador o del equipo de cocina/despachos en tiempo real.
-- **Soporte de Pago Webhook:** Un endpoint dedicado (`POST /notify-payment`) listo para conectarse con Bold, Zapier o pasarelas de pago y notificar pagos recibidos automáticamente.
-- **Soporte Híbrido Meta Cloud API & Kapso:** Envía mensajes usando la API oficial de WhatsApp Cloud o a través de Kapso (tanto API Meta Proxy como Legacy API).
+- **Soporte de Pago Webhook:** Un endpoint dedicado (`POST /notify-payment`) listo para conectarse con Zapier o pasarelas de pago y notificar pagos recibidos automáticamente.
+- **Envío vía Kapso:** Envía mensajes de WhatsApp a través de Kapso (tanto API oficial como Legacy API).
 
 ---
 
@@ -36,7 +36,7 @@ Para conocer a detalle qué hace cada archivo del proyecto, consulta la [Guía d
 
 - [Node.js](https://nodejs.org/) (Versión 18 o superior)
 - Una API Key de Google Gemini (puedes obtenerla gratis en [Google AI Studio](https://aistudio.google.com/))
-- Una cuenta en Kapso o Meta Developer Portal.
+- Una cuenta en Kapso.
 
 ---
 

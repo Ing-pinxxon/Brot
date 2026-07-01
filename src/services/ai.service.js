@@ -22,7 +22,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 export async function generateResponse(prompt, systemInstruction = "", history = []) {
     try {
         const model = genAI.getGenerativeModel({
-            model: process.env.GEMINI_MODEL || "gemini-2.5-flash-lite",
+            model: process.env.GEMINI_MODEL || "gemini-3.5-flash",
             systemInstruction: systemInstruction,
         });
 

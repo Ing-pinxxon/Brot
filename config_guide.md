@@ -23,12 +23,12 @@ BotTemplate/
 │   │   ├── security.js     # Middlewares de seguridad (CORS, cabeceras)
 │   │   └── validation.js   # Validador de payloads entrantes del webhook
 │   ├── routes/
-│   │   ├── webhook.js      # Endpoint principal del webhook (Meta / Kapso)
+│   │   ├── webhook.js      # Endpoint principal del webhook (Kapso)
 │   │   └── payments.js     # Endpoint para recepción de notificaciones de pago
 │   ├── services/
 │   │   ├── ai.service.js   # Integración oficial con la API de Google Gemini
 │   │   ├── schedule.service.js # Verificador de horarios, festivos y reemplazo de placeholders
-│   │   └── whatsapp.service.js # Proveedor híbrido de mensajería (Meta WhatsApp Cloud API / Kapso)
+│   │   └── whatsapp.service.js # Proveedor de mensajería (Kapso)
 │   └── utils/
 │       ├── buffer.js       # Acumulador inteligente de mensajes (evita respuestas dobles)
 │       ├── history.js      # Gestor de historial de conversación en memoria
@@ -47,15 +47,15 @@ BotTemplate/
 2. Abre la nueva carpeta en tu editor de código preferido (ej. VS Code).
 
 ### Paso 2: Configurar las Variables de Entorno
-1. Duplica el archivo `.env.example` y llámalo `.env`.
+1. Abre el archivo `.env` en la raíz del proyecto (ya viene con todas las variables listas para rellenar).
 2. Llena las variables correspondientes a tu integración:
    - `PORT`: Puerto donde se ejecuta el bot (por defecto `3000`).
    - `GEMINI_API_KEY`: Tu clave de API de Google AI Studio.
-   - `KAPSO_API_KEY`: Tu clave de API oficial de Kapso (si usas Kapso).
-   - `DEFAULT_PHONE_NUMBER_ID`: El ID de tu número de teléfono de WhatsApp (Meta / Kapso).
-   - `META_VERIFY_TOKEN`: Un token secreto de tu elección para validar el webhook con Meta (ej: `minegocio_token_secreto`).
-   - `META_ACCESS_TOKEN`: Token de acceso permanente de Meta (solo si no usas Kapso).
-   - `ADMIN_NUMBER`: Número del administrador que recibirá alertas de leads calificados.
+   - `KAPSO_API_KEY`: Tu clave de API oficial de Kapso.
+   - `DEFAULT_PHONE_NUMBER_ID`: El ID de tu número de teléfono de WhatsApp en Kapso.
+   - `VERIFY_TOKEN`: Un token secreto de tu elección para validar el webhook (ej: `minegocio_token_secreto`).
+   - `FORWARDING_NUMBER`: Número al que se reenvían las confirmaciones de pedidos.
+   - `PAYMENT_NOTIFY_NUMBER`: Número que recibe los avisos de pago (`POST /notify-payment`).
 
 ### Paso 3: Configurar con tu asistente de IA (Opcional)
 Puedes utilizar un asistente de IA (como Claude, Gemini o ChatGPT) para redactar y estructurar la información del catálogo, políticas y horarios, y pedirle que te genere el objeto de configuración exacto para pegar en `config/bot.config.js`.
@@ -103,11 +103,11 @@ El webhook lee esta clasificación y, junto a los marcadores configurados en `fo
    ```
 
 ### Crear un túnel para pruebas (Webhook):
-Dado que Meta o Kapso requieren un endpoint HTTPS público, puedes crear un túnel local usando localtunnel (incluido en los scripts):
+Dado que Kapso requiere un endpoint HTTPS público, puedes crear un túnel local usando localtunnel (incluido en los scripts):
 ```bash
 npm run tunnel
 ```
-Esto te dará una URL HTTPS como `https://agente-saboratto-gemi.locallt.me/webhook` que podrás registrar en Kapso o Meta Developer Portal.
+Esto te dará una URL HTTPS como `https://agente-saboratto-gemi.locallt.me/webhook` que podrás registrar en Kapso.
 
 ### Producción con PM2:
 Para mantener el bot corriendo de forma persistente en un servidor VPS o en la nube:

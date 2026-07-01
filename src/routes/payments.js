@@ -16,7 +16,7 @@ const router = Router();
 /**
  * POST /notify-payment
  * Recibe notificaciones de pago reenviadas (vía correo, SMS, Zapier, MacroDroid).
- * Espera JSON: { "monto": "25000", "metodo": "Bold / Nequi", "pagador": "Cliente" }
+ * Espera JSON: { "monto": "25000", "metodo": "Nequi / Transferencia", "pagador": "Cliente" }
  */
 router.post('/', validatePaymentPayload, async (req, res) => {
     res.sendStatus(200);
